@@ -15,6 +15,6 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertSee('PoliBest Staff Portal');
+        $response->assertSee('POLISTAFF');
     }
 }

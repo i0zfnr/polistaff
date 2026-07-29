@@ -19,17 +19,17 @@
             <div class="col-md-2"><button class="btn btn-danger w-100">Filter</button></div>
         </form>
         <div class="table-responsive mt-3">
-            <table class="table align-middle mb-0">
+            <table class="table mobile-records align-middle mb-0">
                 <thead><tr><th>Masa</th><th>Pengguna</th><th>Modul</th><th>Action</th><th>Butiran</th><th>IP</th></tr></thead>
                 <tbody>
                 @forelse($logs as $log)
                     <tr>
-                        <td>{{ $log->created_at->format('d/m/Y h:i A') }}</td>
-                        <td>{{ $log->user->name ?? 'System' }}</td>
-                        <td><span class="badge bg-secondary">{{ $log->module }}</span></td>
-                        <td>{{ $log->action }}</td>
-                        <td>{{ $log->description }}</td>
-                        <td class="text-muted small">{{ $log->ip_address ?? '-' }}</td>
+                        <td data-label="Masa">{{ $log->created_at->format('d/m/Y h:i A') }}</td>
+                        <td data-label="Pengguna">{{ $log->user->name ?? 'System' }}</td>
+                        <td data-label="Modul"><span class="badge bg-secondary">{{ $log->module }}</span></td>
+                        <td data-label="Action">{{ $log->action }}</td>
+                        <td data-label="Butiran">{{ $log->description }}</td>
+                        <td data-label="IP" class="text-muted small">{{ $log->ip_address ?? '-' }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="6" class="text-muted">Belum ada rekod audit.</td></tr>

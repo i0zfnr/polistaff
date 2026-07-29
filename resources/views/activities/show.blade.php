@@ -27,9 +27,9 @@
                 <p>{{ $activity->description }}</p>
 
                 <div class="row g-3 my-3">
-                    <div class="col-md-4"><div class="p-3 rounded-4" style="background:#E0F2FE"><div class="stat-label">Status</div><strong>{{ $activity->status }}</strong></div></div>
-                    <div class="col-md-4"><div class="p-3 rounded-4" style="background:#E0F2FE"><div class="stat-label">Registered</div><strong>{{ $registeredCount }} / {{ $capacity }}</strong></div></div>
-                    <div class="col-md-4"><div class="p-3 rounded-4" style="background:#E0F2FE"><div class="stat-label">Attendance</div><strong>{{ $activity->attendances->count() }}</strong></div></div>
+                    <div class="col-md-4"><div class="technical-summary"><div class="stat-label">Status</div><strong>{{ $activity->status }}</strong></div></div>
+                    <div class="col-md-4"><div class="technical-summary"><div class="stat-label">Registered</div><strong>{{ $registeredCount }} / {{ $capacity }}</strong></div></div>
+                    <div class="col-md-4"><div class="technical-summary"><div class="stat-label">Attendance</div><strong>{{ $activity->attendances->count() }}</strong></div></div>
                 </div>
 
                 <div class="small text-muted mb-3">Registration: {{ $activity->registration_opens_at?->format('d/m/Y h:i A') ?? 'Anytime' }} - {{ $activity->registration_closes_at?->format('d/m/Y h:i A') ?? 'Until activity' }}<br>Attendance: {{ $activity->attendance_opens_at?->format('d/m/Y h:i A') ?? 'Anytime' }} - {{ $activity->attendance_closes_at?->format('d/m/Y h:i A') ?? 'No close time' }}</div>

@@ -27,10 +27,10 @@
             <div class="card-body">
                 <h2 class="h5 soft-panel-title">Manual Process Replaced</h2>
                 <div class="row g-3 mt-2">
-                    <div class="col-md-6"><div class="border rounded-4 p-3 h-100"><strong>Borang kertas ahli</strong><div class="text-muted small">Diganti dengan pendaftaran online dan kelulusan admin.</div></div></div>
-                    <div class="col-md-6"><div class="border rounded-4 p-3 h-100"><strong>Buku lejar manual</strong><div class="text-muted small">Diganti dengan transaksi digital, auto receipt dan laporan PDF.</div></div></div>
-                    <div class="col-md-6"><div class="border rounded-4 p-3 h-100"><strong>Tandatangan kehadiran</strong><div class="text-muted small">Diganti dengan QR attendance untuk elak nama tertinggal.</div></div></div>
-                    <div class="col-md-6"><div class="border rounded-4 p-3 h-100"><strong>Memo/WhatsApp bertindih</strong><div class="text-muted small">Diganti dengan notifikasi berpusat dalam sistem.</div></div></div>
+                    <div class="col-md-6"><div class="technical-summary"><strong>Borang kertas ahli</strong><div class="text-muted small">Diganti dengan pendaftaran online dan kelulusan admin.</div></div></div>
+                    <div class="col-md-6"><div class="technical-summary"><strong>Buku lejar manual</strong><div class="text-muted small">Diganti dengan transaksi digital, auto receipt dan laporan PDF.</div></div></div>
+                    <div class="col-md-6"><div class="technical-summary"><strong>Tandatangan kehadiran</strong><div class="text-muted small">Diganti dengan QR attendance untuk elak nama tertinggal.</div></div></div>
+                    <div class="col-md-6"><div class="technical-summary"><strong>Memo/WhatsApp bertindih</strong><div class="text-muted small">Diganti dengan notifikasi berpusat dalam sistem.</div></div></div>
                 </div>
             </div>
         </div>
@@ -61,14 +61,14 @@
             <div class="col-md-3"><button class="btn btn-danger w-100">Tapis</button></div>
         </form>
         <div class="table-responsive">
-            <table class="table align-middle mb-0">
+            <table class="table mobile-records align-middle mb-0">
                 <thead><tr><th>Ahli</th><th>Jabatan</th><th>Role</th><th>Status</th><th>Baki Yuran</th><th></th></tr></thead>
                 <tbody>
                 @forelse($users as $user)
                     <tr>
-                        <td><strong>{{ $user->name }}</strong><div class="small text-muted">{{ $user->email }}</div></td>
-                        <td>{{ $user->department ?? '-' }}</td>
-                        <td colspan="4">
+                        <td data-label="Ahli"><strong>{{ $user->name }}</strong><div class="small text-muted">{{ $user->email }}</div></td>
+                        <td data-label="Jabatan">{{ $user->department ?? '-' }}</td>
+                        <td data-label="Tindakan" colspan="4">
                             <form method="post" action="{{ route('admin.users.update', $user) }}" class="row g-2 align-items-center">
                                 @csrf @method('patch')
                                 <div class="col-md-3"><select class="form-select form-select-sm" name="role">@foreach(['member','treasurer','chairman','admin'] as $role)<option value="{{ $role }}" @selected($user->role === $role)>{{ $role }}</option>@endforeach</select></div>
